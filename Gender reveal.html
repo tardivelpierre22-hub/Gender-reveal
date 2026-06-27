@@ -1,0 +1,32 @@
+
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gender Reveal</title>
+<style>
+body{margin:0;background:#f8f1ea;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+.card{background:#fff;padding:40px;border-radius:28px;box-shadow:0 12px 35px rgba(0,0,0,.15);text-align:center;max-width:420px;z-index:2}
+h1{color:#5a4a42}p{color:#7a6d66}#count{font-size:76px;font-weight:bold;margin:25px;color:#5a4a42}
+button{background:#efc8b3;border:0;padding:15px 28px;border-radius:30px;font-size:20px;cursor:pointer}
+#msg{display:none;font-size:46px;color:#1565c0;font-weight:bold;animation:pop .6s}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style></head><body>
+<canvas id=c></canvas>
+<div class=card><h1>Une petite surprise arrive… 🤍</h1><p>La révélation sera bientôt dévoilée ✨</p><div id=count>10</div><button onclick=start()>Lancer la révélation</button><div id=msg>💙 C'est un petit garçon ! 💙</div></div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+let t=10;
+function fire(){
+ let d=3000,e=Date.now()+d;
+ (function f(){
+ confetti({particleCount:5,angle:60,spread:70,origin:{x:0},colors:["#2196F3","#42A5F5","#90CAF9"]});
+ confetti({particleCount:5,angle:120,spread:70,origin:{x:1},colors:["#2196F3","#42A5F5","#90CAF9"]});
+ if(Date.now()<e)requestAnimationFrame(f);
+ })();
+}
+function start(){
+document.querySelector("button").style.display="none";
+let i=setInterval(()=>{
+t--;count.textContent=t;
+if(t<=0){clearInterval(i);count.style.display="none";msg.style.display="block";fire();}
+},1000)}
+</script></body></html>
